@@ -1,15 +1,15 @@
 # Multi-Model AI Assistant
 
-A local, fully offline AI assistant that routes between multiple models — a local LLM (Ollama running Llama 3.1) for text, and Stable Diffusion 1.5 (via ComfyUI) for image generation — through a single FastAPI orchestrator, with a Tkinter frontend.
+A local, fully offline AI assistant that routes between multiple models - a local LLM (Ollama running Llama 3.1) for text, and Stable Diffusion 1.5 (via ComfyUI) for image generation — through a single FastAPI orchestrator, with a Tkinter frontend.
 
 The orchestrator inspects the incoming prompt and decides whether to route it to the LLM or the image generation pipeline, then returns the result to the frontend.
 
-## Status: v1
+## Version: v1
 
 This is an early, working version. Known limitations right now:
 
 - **No image preview in the frontend yet.** Image generations are saved locally by ComfyUI in its `output/` folder, and the app currently just returns a link/filename in the response box rather than rendering the image inline. This is the immediate next planned update.
-- **No conversation memory.** Every text prompt is treated as a fresh, standalone request — the LLM has no awareness of previous messages in the session.
+- **No conversation memory.** Every text prompt is treated as a fresh, standalone request - the LLM has no awareness of previous messages in the session.
 - Routing between text and image is currently basic keyword matching (e.g. "generate an image", "draw"), not model-based intent detection.
 
 ## Architecture
@@ -28,7 +28,7 @@ FastAPI Orchestrator (main.py) --- decides text vs image
 ## Prerequisites
 
 ### 1. Python
-Python 3.12 or 3.13 recommended. Avoid 3.14 for now — some ComfyUI dependencies (and PyTorch CUDA wheels) don't reliably support it yet.
+Python 3.12 or 3.13 recommended. Avoid 3.14 for now - some ComfyUI dependencies (and PyTorch CUDA wheels) don't reliably support it yet.
 
 ### 2. Ollama
 Download and install from [ollama.com](https://ollama.com).
@@ -47,7 +47,7 @@ source venv/Scripts/activate      # Git Bash on Windows
 pip install -r requirements.txt
 ```
 
-Install the CUDA-enabled build of PyTorch **after** the line above (this order matters — running `pip install -r requirements.txt` again later will silently overwrite a CUDA build with a CPU-only one, so always re-run the line below if that happens):
+Install the CUDA-enabled build of PyTorch **after** the line above (this order matters - running `pip install -r requirements.txt` again later will silently overwrite a CUDA build with a CPU-only one, so always re-run the line below if that happens):
 ```bash
 pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu130
 ```
