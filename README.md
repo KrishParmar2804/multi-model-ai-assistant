@@ -82,7 +82,7 @@ ollama serve
 ```bash
 ollama run llama3.1
 ```
-You can exit this after confirming it loads — `ollama serve` keeps the model servable in the background.
+You can exit this after confirming it loads - `ollama serve` keeps the model servable in the background.
 
 **3. Start ComfyUI (via Git Bash):**
 ```bash
@@ -114,7 +114,7 @@ Type a prompt containing an image trigger phrase ("generate an image", "draw", "
 Generate an image of a mountain at sunset
 ```
 
-Image generation takes roughly 2–4 minutes on constrained hardware (tested on a GTX 1650, 4GB VRAM) and the frontend will appear to freeze during this time — this is expected, not a crash, since the request blocks until ComfyUI finishes.
+Image generation takes roughly 2–4 minutes on constrained hardware (tested on a GTX 1650, 4GB VRAM) and the frontend will appear to freeze during this time - this is expected, not a crash, since the request blocks until ComfyUI finishes.
 
 ## Roadmap
 
